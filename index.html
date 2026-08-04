@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Tech Forum & Debate - Hilarious EdTech Platform</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#070a12',
+                            card: '#0f172a',
+                            purple: '#8b5cf6',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            pink: '#ec4899',
+                            yellow: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 5s ease-in-out infinite',
+                        'float-delayed': 'float 5s ease-in-out 2.5s infinite',
+                        'glow-pulse': 'glow 3s ease-in-out infinite alternate',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                        'spin-slow': 'spin 12s linear infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(1deg)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(6, 182, 212, 0.3), inset 0 0 15px rgba(6, 182, 212, 0.1)' },
+                            '100%': { boxShadow: '0 0 35px rgba(236, 72, 153, 0.6), inset 0 0 25px rgba(236, 72, 153, 0.2)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070a12;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Ambient glowing background mesh */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+            filter: blur(40px);
+        }
+
+        .grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Light Theme Overrides */
+        html:not(.dark) body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        html:not(.dark) .ambient-bg {
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+        }
+        html:not(.dark) .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+        html:not(.dark) .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+        }
+        html:not(.dark) .text-gray-400 { color: #64748b; }
+        html:not(.dark) .text-gray-300 { color: #334155; }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .glass-card-interactive {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-interactive:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(236, 72, 153, 0.4);
+            box-shadow: 0 15px 35px -10px rgba(236, 72, 153, 0.25), 0 0 15px rgba(6, 182, 212, 0.15);
+        }
+
+        .glass-nav {
+            background: rgba(7, 10, 18, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Glowing text & border utilities */
+        .glow-border-pink {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+        }
+        .glow-border-cyan {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        .glow-border-purple {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #fff 0%, #ec4899 25%, #06b6d4 50%, #f59e0b 75%, #fff 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(7, 10, 18, 0.8); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #ec4899, #8b5cf6, #06b6d4); border-radius: 9999px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-pink selection:text-white relative grid-pattern">
+
+    <div class="ambient-bg"></div>
+
+    <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer group" onclick="switchTab('home')">
+                <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-pink via-brand-purple to-brand-cyan p-0.5 shadow-lg shadow-brand-pink/30 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-brand-dark rounded-[14px] flex items-center justify-center">
+                        <i class="fa-solid fa-masks-theater text-transparent bg-clip-text bg-gradient-to-r from-brand-pink via-brand-purple to-brand-cyan text-xl group-hover:rotate-12 transition-transform"></i>
+                    </div>
+                    <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cyan opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-cyan"></span>
+                    </span>
+                </div>
+                <div>
+                    <span class="font-display font-black text-xl tracking-wide bg-gradient-to-r from-white via-cyan-100 to-brand-pink bg-clip-text text-transparent">YOUTH TECH</span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-brand-cyan block -mt-1 flex items-center gap-1">
+                        <span>Debate Arena</span>
+                        <span class="px-1.5 py-0.2 rounded bg-brand-pink/20 text-brand-pink text-[8px]">LIVE 🎭</span>
+                    </span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 hover:bg-white/10 flex items-center space-x-2 text-brand-cyan bg-white/5 border border-white/10">
+                    <i class="fa-solid fa-house"></i> <span>Home</span>
+                </button>
+                <button onclick="switchTab('missions')" id="nav-missions" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 hover:bg-white/10 flex items-center space-x-2 text-gray-300">
+                    <i class="fa-solid fa-fire text-brand-pink"></i> <span>Debates</span>
+                </button>
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 hover:bg-white/10 flex items-center space-x-2 text-gray-300">
+                    <i class="fa-solid fa-trophy text-brand-yellow"></i> <span>Badges</span>
+                </button>
+                <button onclick="switchTab('community')" id="nav-community" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 hover:bg-white/10 flex items-center space-x-2 text-gray-300">
+                    <i class="fa-solid fa-comments text-brand-cyan"></i> <span>Feeds</span>
+                </button>
+                <button onclick="switchTab('reflection')" id="nav-reflection" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 hover:bg-white/10 flex items-center space-x-2 text-gray-300">
+                    <i class="fa-solid fa-brain text-brand-purple"></i> <span>Reflect</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Streak Pill -->
+                <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold shadow-lg shadow-amber-500/10" title="Your Daily Debate Streak">
+                    <i class="fa-solid fa-fire text-sm text-amber-400 animate-bounce"></i>
+                    <span id="header-streak-val">9</span> <span class="hidden sm:inline text-[10px] uppercase tracking-wider text-amber-200">Days</span>
+                </div>
+
+                <!-- XP Pill -->
+                <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-brand-purple/20 to-brand-pink/20 border border-brand-purple/40 text-purple-200 text-xs font-extrabold shadow-lg shadow-brand-purple/10" title="Total Experience Points">
+                    <i class="fa-solid fa-star text-sm text-brand-yellow animate-spin-slow"></i>
+                    <span id="header-xp-val">1,850</span> <span class="text-[10px] uppercase tracking-wider text-purple-300">XP</span>
+                </div>
+
+                <!-- Settings Button -->
+                <button onclick="switchTab('control')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-all border border-white/10 shadow-sm" title="Accessibility & Settings">
+                    <i class="fa-solid fa-sliders text-sm"></i>
+                </button>
+
+                <!-- User Profile Mini Avatar -->
+                <div onclick="switchTab('dashboard')" class="relative cursor-pointer group">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-cyan via-brand-pink to-brand-purple p-0.5 transition-transform group-hover:scale-110 shadow-md">
+                        <img id="header-avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=FunkyAlex" alt="Avatar" class="w-full h-full rounded-full bg-slate-950 object-cover">
+                    </div>
+                    <span class="absolute -bottom-1 -right-1 bg-brand-emerald text-[9px] font-black text-slate-950 px-1.5 py-0.2 rounded-full border border-slate-950 shadow" id="header-level-tag">L5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-brand-purple/90 via-slate-900 to-brand-pink/90 border-t border-b border-white/10 py-1.5 px-4 shadow-lg">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs font-bold gap-2">
+                <div class="flex items-center space-x-2 text-amber-200">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 uppercase text-[9px] font-black tracking-wider text-amber-300 flex items-center gap-1">
+                        <i class="fa-solid fa-bolt text-xs"></i> Active Quest
+                    </span>
+                    <span id="quest-tracker-text" class="text-xs">Step 1: Pick an absurd debate topic (5-minute extended timers enabled)!</span>
+                </div>
+                <div class="flex items-center space-x-3 text-gray-300 text-[11px]">
+                    <span class="hidden md:inline text-brand-cyan font-mono"><i class="fa-solid fa-robot text-brand-pink"></i> Rival: Byte (100% Certainty Engine)</span>
+                    <button onclick="switchTab('missions')" class="px-3 py-1 rounded-lg bg-gradient-to-r from-brand-cyan to-teal-400 text-slate-950 font-extrabold hover:brightness-110 transition-all text-xs shadow-md flex items-center gap-1">
+                        <span>Pick Topic</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:hidden flex items-center justify-around bg-slate-950/95 border-t border-white/10 px-2 py-2.5 fixed bottom-0 left-0 right-0 z-50 backdrop-blur-xl">
+            <button onclick="switchTab('home')" class="flex flex-col items-center text-[10px] font-bold text-brand-cyan">
+                <i class="fa-solid fa-house text-base mb-0.5"></i> <span>Home</span>
+            </button>
+            <button onclick="switchTab('missions')" class="flex flex-col items-center text-[10px] font-bold text-gray-400">
+                <i class="fa-solid fa-masks-theater text-base mb-0.5"></i> <span>Debates</span>
+            </button>
+            <button onclick="switchTab('dashboard')" class="flex flex-col items-center text-[10px] font-bold text-gray-400">
+                <i class="fa-solid fa-trophy text-base mb-0.5"></i> <span>Badges</span>
+            </button>
+            <button onclick="switchTab('community')" class="flex flex-col items-center text-[10px] font-bold text-gray-400">
+                <i class="fa-solid fa-comments text-base mb-0.5"></i> <span>Feeds</span>
+            </button>
+            <button onclick="switchTab('reflection')" class="flex flex-col items-center text-[10px] font-bold text-gray-400">
+                <i class="fa-solid fa-brain text-base mb-0.5"></i> <span>Reflect</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="onboarding-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md hidden">
+        <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border-2 border-brand-pink/50 shadow-2xl relative overflow-hidden animate-float">
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-brand-pink/30 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-brand-purple/30 rounded-full blur-3xl"></div>
+            <div class="text-center relative z-10 space-y-5">
+                <div class="w-20 h-20 bg-gradient-to-tr from-brand-pink via-brand-purple to-brand-cyan rounded-3xl mx-auto p-0.5 shadow-2xl shadow-brand-pink/40">
+                    <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center text-4xl">
+                        🤪
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-display font-extrabold text-2xl text-white">Welcome to Comedy Debate Arena!</h3>
+                    <p class="text-xs text-brand-cyan font-medium mt-1">Debate absurd tech topics with Byte, your ultra-confident AI rival, while building B1 English skills!</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 text-left text-xs space-y-1">
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start space-x-3">
+                        <span class="w-7 h-7 rounded-xl bg-brand-pink text-white font-extrabold flex items-center justify-center shrink-0 text-xs shadow-md">1</span>
+                        <div>
+                            <span class="font-bold text-white text-sm block">Extended Debate Timers (5+ Mins)</span>
+                            <p class="text-gray-300 text-[11px]">Enjoy full length deep debates with an optional +3 or +5 min button anytime!</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start space-x-3">
+                        <span class="w-7 h-7 rounded-xl bg-brand-purple text-white font-extrabold flex items-center justify-center shrink-0 text-xs shadow-md">2</span>
+                        <div>
+                            <span class="font-bold text-white text-sm block">Unwavering AI Conviction Rival</span>
+                            <p class="text-gray-300 text-[11px]">Byte speaks with 100% certainty. Tap polite B1 helper chips to challenge Byte's logic!</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start space-x-3">
+                        <span class="w-7 h-7 rounded-xl bg-brand-emerald text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-xs shadow-md">3</span>
+                        <div>
+                            <span class="font-bold text-white text-sm block">Earn Absurd Trophy Badges</span>
+                            <p class="text-gray-300 text-[11px]">Unlock badges like <i>"Pineapple Defender"</i> and <i>"Robot Fashion Police"</i>!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="closeOnboarding()" class="w-full py-4 rounded-2xl font-extrabold text-slate-950 bg-gradient-to-r from-brand-pink via-brand-cyan to-brand-emerald hover:opacity-95 transition-all shadow-xl shadow-brand-pink/25 flex items-center justify-center space-x-2 text-sm">
+                    <span>Let's Start Laughing & Learning!</span> <i class="fa-solid fa-face-grin-squint text-base"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12 relative z-10">
+
+        <!-- VIEW 1: HOME PAGE -->
+        <section id="view-home" class="view-section space-y-8">
+            <!-- 3-Step Visual Task Pathway -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-brand-pink/30 space-y-6 relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-2xl bg-brand-pink/20 border border-brand-pink/40 flex items-center justify-center text-brand-pink text-xl">
+                            🎭
+                        </div>
+                        <div>
+                            <h3 class="font-display font-black text-xl text-white">Your Comedy Debate Quest Pathway</h3>
+                            <p class="text-xs text-gray-400">Complete 3 easy steps to complete your daily English debate quest!</p>
+                        </div>
+                    </div>
+                    <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-brand-emerald/20 border border-brand-emerald/40 text-brand-emerald text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check"></i> Extended 5-Min Timer Enabled
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div onclick="switchTab('missions')" class="glass-card glass-card-interactive p-5 rounded-2xl border border-brand-purple/40 bg-gradient-to-br from-brand-purple/20 via-slate-900/80 to-slate-950 cursor-pointer space-y-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-brand-purple text-white font-extrabold text-[10px] tracking-wider uppercase shadow">STEP 1</span>
+                            <i class="fa-solid fa-ghost text-brand-pink text-xl group-hover:rotate-12 transition-transform"></i>
+                        </div>
+                        <h4 class="font-display font-extrabold text-white text-base">Pick a Hilarious Topic</h4>
+                        <p class="text-xs text-gray-300">Choose topics like Robot Pants, Cereal Soup, or Socks with Sandals.</p>
+                    </div>
+
+                    <div onclick="switchTab('missions')" class="glass-card glass-card-interactive p-5 rounded-2xl border border-brand-cyan/30 bg-gradient-to-br from-brand-cyan/15 via-slate-900/80 to-slate-950 cursor-pointer space-y-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-brand-cyan text-slate-950 font-extrabold text-[10px] tracking-wider uppercase shadow">STEP 2</span>
+                            <i class="fa-solid fa-robot text-brand-cyan text-xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <h4 class="font-display font-extrabold text-white text-base">Debate Confident AI Byte</h4>
+                        <p class="text-xs text-gray-300">Use polite transition phrases like <i>"With all due respect..."</i> to counter Byte's claims!</p>
+                    </div>
+
+                    <div onclick="switchTab('reflection')" class="glass-card glass-card-interactive p-5 rounded-2xl border border-brand-emerald/30 bg-gradient-to-br from-brand-emerald/15 via-slate-900/80 to-slate-950 cursor-pointer space-y-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-brand-emerald text-slate-950 font-extrabold text-[10px] tracking-wider uppercase shadow">STEP 3</span>
+                            <i class="fa-solid fa-laugh-beam text-brand-yellow text-xl group-hover:rotate-12 transition-transform"></i>
+                        </div>
+                        <h4 class="font-display font-extrabold text-white text-base">Reflect & Claim Badges</h4>
+                        <p class="text-xs text-gray-300">Post funny takeaways and earn <i>Pineapple Defender</i> badges.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative rounded-3xl p-8 sm:p-12 glass-card overflow-hidden border border-brand-pink/30 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-pink/20 border border-brand-pink/40 text-pink-300 text-xs font-extrabold shadow-md">
+                            <span class="flex h-2.5 w-2.5 rounded-full bg-brand-pink animate-ping"></span>
+                            <span>More Time to Debate + Unshakable AI Certainty! ⏱️🔥</span>
+                        </div>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                            Debate absurd tech. <br/>
+                            <span class="shimmer-text">Challenge Byte's Absolute Logic!</span>
+                        </h1>
+                        <p class="text-base text-gray-300 font-medium leading-relaxed">
+                            Should robots wear pants? Is cereal a cold soup? Byte is 100% convinced of its hilarious stances. Take as much time as you need to build strong B1 English arguments!
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <button onclick="startGuidedQuest()" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-black text-slate-950 bg-gradient-to-r from-brand-pink via-brand-cyan to-brand-emerald hover:scale-105 transition-all shadow-xl shadow-brand-pink/30 flex items-center justify-center space-x-3 text-base">
+                                <i class="fa-solid fa-face-grin-squint text-xl"></i>
+                                <span>Start Extended Debate Quest (5 Mins)</span>
+                            </button>
+                            <button onclick="switchTab('community')" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-extrabold text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-comments text-brand-cyan"></i>
+                                <span>Read Peer Quotes</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Rival Mascot Animated Showcase -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+                            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-pink via-brand-purple to-brand-cyan opacity-30 blur-2xl animate-pulse-slow"></div>
+                            <div class="w-full h-full glass-card rounded-3xl flex flex-col items-center justify-center border-2 border-brand-pink/40 p-6 relative animate-float shadow-2xl">
+                                <div class="relative mb-4">
+                                    <div class="w-28 h-28 rounded-full bg-slate-950 border-4 border-brand-pink flex items-center justify-center text-6xl shadow-xl shadow-brand-pink/40">
+                                        🤖🕶️
+                                    </div>
+                                    <span class="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-brand-emerald text-slate-950 font-black text-[9px] uppercase tracking-wider shadow">ONLINE</span>
+                                </div>
+                                <div class="text-center space-y-1">
+                                    <span class="font-display font-extrabold text-xl text-white block">Byte (Ultra-Certain AI)</span>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-brand-pink/20 border border-brand-pink/40 text-[10px] font-extrabold text-pink-300 uppercase tracking-widest">
+                                        Conviction Level: 100% ⚡
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card glass-card-interactive p-6 sm:p-8 rounded-3xl border border-brand-pink/40 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-brand-card via-slate-900 to-brand-card shadow-xl">
+                <div class="flex items-center space-x-5">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-pink to-brand-purple border border-brand-pink/50 flex items-center justify-center text-4xl shrink-0 shadow-lg shadow-brand-pink/30">
+                        👗🤖
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs uppercase font-extrabold text-brand-pink tracking-wider">🔥 Top Featured Debate</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-brand-purple/30 text-purple-200 border border-brand-purple/40">5 Minute Debate</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-white mt-1">Should robots be legally forced to wear pants?</h3>
+                        <p class="text-xs text-gray-300 mt-1">Byte insists bare metal is a scientific necessity. Argue why toaster-bots need trousers!</p>
+                    </div>
+                </div>
+                <button onclick="startMission('robot-clothes')" class="w-full md:w-auto px-8 py-4 rounded-2xl font-extrabold bg-gradient-to-r from-brand-pink to-pink-600 text-white hover:brightness-110 transition-all flex items-center justify-center space-x-2 shrink-0 shadow-lg shadow-brand-pink/30">
+                    <span>Debate Pants Now</span> <i class="fa-solid fa-play text-xs"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 2: MISSION BOARD -->
+        <section id="view-missions" class="view-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-3xl font-black text-white">B1 Comedy Debate Arena 🎭</h2>
+                    <p class="text-sm text-gray-400">Step 1: Pick any B1 topic! All debates feature 5+ minute timers and an ultra-confident AI rival.</p>
+                </div>
+
+                <!-- B1 Category Filter Bar -->
+                <div class="flex items-center space-x-2 bg-white/5 p-1.5 rounded-2xl border border-white/10 text-xs font-bold overflow-x-auto max-w-full">
+                    <button onclick="filterMissions('all')" class="mission-filter-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-pink to-brand-purple text-white whitespace-nowrap shadow-md">All B1 Topics</button>
+                    <button onclick="filterMissions('funny')" class="mission-filter-btn px-3.5 py-2 rounded-xl text-gray-400 hover:text-white whitespace-nowrap">🤪 Absurd & Funny</button>
+                    <button onclick="filterMissions('tech')" class="mission-filter-btn px-3.5 py-2 rounded-xl text-gray-400 hover:text-white whitespace-nowrap">📱 Tech & Social Media</button>
+                    <button onclick="filterMissions('school')" class="mission-filter-btn px-3.5 py-2 rounded-xl text-gray-400 hover:text-white whitespace-nowrap">🏫 School & Education</button>
+                    <button onclick="filterMissions('hot')" class="mission-filter-btn px-3.5 py-2 rounded-xl text-gray-400 hover:text-white whitespace-nowrap">🔥 Hot Debates</button>
+                </div>
+            </div>
+
+            <!-- Missions Grid Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="missions-grid">
+                <!-- Mission cards dynamically populated via JS -->
+            </div>
+        </section>
+
+        <!-- VIEW 3: DEBATE ARENA CHAT SYSTEM -->
+        <section id="view-arena" class="view-section hidden space-y-4">
+            <!-- Arena Header Bar -->
+            <div class="glass-card p-4 sm:p-5 rounded-3xl flex flex-wrap items-center justify-between gap-4 border-b border-brand-pink/30 shadow-xl">
+                <div class="flex items-center space-x-3">
+                    <button onclick="switchTab('missions')" class="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold border border-white/10 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i> <span>Missions</span>
+                    </button>
+                    <div>
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-white flex items-center space-x-2" id="arena-title">
+                            <span>Should Robots Wear Pants?</span>
+                        </h3>
+                        <span class="text-xs text-brand-pink font-semibold" id="arena-target-vocab">Target Transitions: With all due respect, Consequently, Honestly speaking</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <!-- Debate Timer + Extension Controls -->
+                    <div class="flex items-center space-x-2 bg-slate-950 p-1.5 rounded-2xl border border-white/10">
+                        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-xl text-xs font-mono font-bold text-pink-300">
+                            <i class="fa-solid fa-clock text-brand-pink"></i>
+                            <span id="arena-timer" class="text-sm">05:00</span>
+                        </div>
+                        <button onclick="addMoreTime(180)" class="px-2.5 py-1.5 rounded-xl bg-brand-cyan/20 hover:bg-brand-cyan/30 text-brand-cyan border border-brand-cyan/40 text-xs font-extrabold transition-all flex items-center space-x-1" title="Add 3 more minutes">
+                            <i class="fa-solid fa-plus text-[10px]"></i> <span>3M</span>
+                        </button>
+                        <button onclick="addMoreTime(300)" class="px-2.5 py-1.5 rounded-xl bg-brand-purple/20 hover:bg-brand-purple/30 text-purple-300 border border-brand-purple/40 text-xs font-extrabold transition-all flex items-center space-x-1" title="Add 5 more minutes">
+                            <i class="fa-solid fa-plus text-[10px]"></i> <span>5M</span>
+                        </button>
+                    </div>
+
+                    <button onclick="finishDebateSession()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-brand-emerald to-teal-400 text-slate-950 text-xs font-extrabold flex items-center space-x-2 hover:brightness-110 transition-all shadow-lg">
+                        <i class="fa-solid fa-flag-checkered text-sm"></i> <span>Finish & Claim XP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Guidance Alert Box -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-brand-pink/20 via-brand-purple/20 to-slate-950 border border-brand-pink/30 text-xs text-pink-200 flex items-center justify-between gap-3 shadow-md">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-xl bg-brand-pink text-white font-bold flex items-center justify-center shrink-0">
+                        🤖
+                    </div>
+                    <span><b>Byte speaks with 100% absolute certainty!</b> Tap the polite B1 prompt chips below to counter Byte's logic!</span>
+                </div>
+                <span class="hidden md:inline-block px-3 py-1 rounded-full bg-slate-950 border border-white/10 text-[10px] text-brand-cyan font-mono font-bold">Extended Session</span>
+            </div>
+
+            <!-- Main Chat Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Chat Thread Area -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="glass-card rounded-3xl p-4 sm:p-6 min-h-[420px] max-h-[500px] overflow-y-auto space-y-4 flex flex-col justify-between border border-white/10 shadow-2xl" id="chat-thread">
+                        <!-- Message Bubbles are appended here dynamically -->
+                    </div>
+
+                    <!-- Interactive B1 Vocab Helper Bar -->
+                    <div class="glass-card p-4 rounded-3xl space-y-2.5 border border-white/10 shadow-lg">
+                        <div class="flex items-center justify-between text-xs font-bold px-1">
+                            <span class="text-gray-300 flex items-center gap-1.5"><i class="fa-solid fa-hand-pointer text-brand-yellow"></i> Tap B1 phrase chips to counter Byte:</span>
+                            <span class="text-[10px] text-brand-pink font-extrabold uppercase tracking-wider">+20 Bonus XP</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2" id="vocab-chip-container">
+                            <button onclick="insertVocabChip('With all due respect, ')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brand-pink/20 border border-white/10 text-xs text-pink-200 transition-all font-bold">With all due respect...</button>
+                            <button onclick="insertVocabChip('From my perspective, ')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brand-purple/20 border border-white/10 text-xs text-purple-200 transition-all font-bold">From my perspective...</button>
+                            <button onclick="insertVocabChip('I see your point, but ')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brand-purple/20 border border-white/10 text-xs text-purple-200 transition-all font-bold">I see your point, but...</button>
+                            <button onclick="insertVocabChip('Honestly speaking, ')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brand-cyan/20 border border-white/10 text-xs text-cyan-200 transition-all font-bold">Honestly speaking...</button>
+                            <button onclick="insertVocabChip('Consequently, ')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brand-cyan/20 border border-white/10 text-xs text-cyan-200 transition-all font-bold">Consequently</button>
+                            <button onclick="insertVocabChip('Despite this, ')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brand-cyan/20 border border-white/10 text-xs text-cyan-200 transition-all font-bold">Despite this</button>
+                        </div>
+                    </div>
+
+                    <!-- Input Controls -->
+                    <div class="glass-card p-3 rounded-3xl flex items-center space-x-3 border border-brand-pink/40 shadow-2xl">
+                        <textarea id="debate-input" rows="2" placeholder="Debate Byte with polite B1 English... (e.g., 'With all due respect, toaster-bots undeniably need pants!')" class="flex-1 bg-transparent resize-none border-none outline-none text-sm text-white placeholder-gray-500 font-medium px-3 py-1" oninput="analyzeLiveInput()"></textarea>
+
+                        <button onclick="sendUserDebateMessage()" id="btn-send-message" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-pink via-brand-purple to-brand-cyan hover:scale-105 transition-all flex items-center justify-center text-slate-950 font-black shadow-lg shadow-brand-pink/30 shrink-0">
+                            <i class="fa-solid fa-paper-plane text-base"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Live AI Coach & Checklist Sidebar -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="glass-card p-5 rounded-3xl space-y-4 border border-brand-pink/30 shadow-xl">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-pink to-brand-purple p-0.5 shadow-md">
+                                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-xl">
+                                    🎭
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-extrabold text-white text-base">Debate Coach</h4>
+                                <span class="text-xs text-brand-emerald flex items-center space-x-1 font-bold">
+                                    <span class="w-2 h-2 rounded-full bg-brand-emerald animate-ping"></span>
+                                    <span>AI Certainty Mode Active</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div id="live-tip-box" class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 text-xs text-gray-300 leading-relaxed space-y-2 shadow-inner">
+                            <p class="font-bold text-brand-pink flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles"></i> Strategy Pro-Tip:</p>
+                            <p id="live-tip-text">Byte presents its claims as absolute truths. Counter Byte using polite transition phrases like <i>"With all due respect..."</i> to make your argument stand out!</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-extrabold">
+                                <span class="text-gray-400">Argument Power & Grammar</span>
+                                <span class="text-brand-yellow" id="live-strength-label">40% (Mild Counter)</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full bg-slate-950 p-0.5 border border-white/10">
+                                <div id="live-strength-bar" class="h-full bg-gradient-to-r from-amber-500 via-brand-pink to-brand-emerald rounded-full transition-all duration-300 shadow" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target Vocabulary Mission Checklist -->
+                    <div class="glass-card p-5 rounded-3xl space-y-3 border border-white/10 shadow-xl">
+                        <h4 class="font-display font-extrabold text-white text-sm flex items-center space-x-2">
+                            <i class="fa-solid fa-list-check text-brand-purple"></i>
+                            <span>Mission Key Phrases Checklist</span>
+                        </h4>
+                        <div class="space-y-2 text-xs" id="arena-checklist"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: RECAP REWARDS MODAL -->
+        <div id="recap-modal" class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-xl hidden">
+            <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border-2 border-brand-pink/50 shadow-2xl relative overflow-hidden text-center space-y-6 animate-float">
+                <div class="relative z-10 space-y-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-pink/30 border border-brand-pink/50 text-xs font-black uppercase tracking-widest text-pink-200 shadow">
+                        🎭 Comedy Round Complete!
+                    </span>
+
+                    <h2 class="font-display text-3xl font-black text-white">Byte's Absolute Logic Debated!</h2>
+
+                    <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-brand-pink via-brand-purple to-brand-cyan mx-auto p-1 shadow-2xl animate-glow-pulse flex items-center justify-center">
+                        <div class="w-full h-full bg-slate-950 rounded-full flex flex-col items-center justify-center">
+                            <span class="font-display font-black text-3xl text-brand-yellow" id="recap-xp-val">+200</span>
+                            <span class="text-[10px] font-extrabold tracking-widest text-gray-400">XP EARNED</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-pink/20 border border-brand-pink/40 text-xs text-pink-200">
+                        <b>Step 3 Task:</b> Post a funny 1-sentence reflection to lock in your daily streak and claim your trophy badge!
+                    </div>
+
+                    <button onclick="goToReflectionStep()" class="w-full py-4 rounded-2xl font-extrabold text-slate-950 bg-gradient-to-r from-brand-pink via-brand-cyan to-brand-emerald hover:brightness-110 transition-all shadow-xl text-sm">
+                        Continue to Step 3: Reflection Hub <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: DASHBOARD -->
+        <section id="view-dashboard" class="view-section hidden space-y-8">
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-brand-pink/30 relative overflow-hidden shadow-2xl">
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
+                    <div class="relative">
+                        <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-brand-pink via-brand-purple to-brand-cyan p-1 shadow-2xl">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=FunkyAlex" alt="User Profile" class="w-full h-full rounded-full bg-slate-950 object-cover">
+                        </div>
+                        <span class="absolute bottom-0 right-0 bg-brand-emerald text-slate-950 font-black text-xs px-3 py-1 rounded-full border-2 border-slate-950 shadow">Level 5</span>
+                    </div>
+
+                    <div class="flex-1 text-center md:text-left space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="font-display text-3xl font-black text-white">Alex "The Debater" Johnson</h2>
+                                <span class="text-xs text-brand-pink font-extrabold">B1 Master of Debates • Active Learner</span>
+                            </div>
+                            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black self-center md:self-auto shadow-md">
+                                <i class="fa-solid fa-fire text-amber-500"></i>
+                                <span>9 Day Comedy Streak!</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-extrabold">
+                                <span class="text-gray-400">XP Progress to Level 6</span>
+                                <span class="text-brand-pink" id="dashboard-xp-progress">1,850 / 2,500 XP</span>
+                            </div>
+                            <div class="w-full h-3.5 rounded-full bg-slate-950 p-0.5 border border-white/10">
+                                <div id="dashboard-xp-bar" class="h-full bg-gradient-to-r from-brand-pink via-brand-purple to-brand-cyan rounded-full transition-all duration-500 shadow" style="width: 74%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card p-5 rounded-3xl border border-white/10 space-y-2 shadow-lg">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider block">Debate Endurance</span>
+                    <span class="font-display text-2xl font-black text-white block">100% (High)</span>
+                </div>
+                <div class="glass-card p-5 rounded-3xl border border-white/10 space-y-2 shadow-lg">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider block">Polite B1 Grammar</span>
+                    <span class="font-display text-2xl font-black text-white block">91%</span>
+                </div>
+                <div class="glass-card p-5 rounded-3xl border border-white/10 space-y-2 shadow-lg">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider block">Key Transition Vocab</span>
+                    <span class="font-display text-2xl font-black text-white block">22/25</span>
+                </div>
+                <div class="glass-card p-5 rounded-3xl border border-white/10 space-y-2 shadow-lg">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider block">AI Conviction Defeats</span>
+                    <span class="font-display text-2xl font-black text-white block">14 Defeats</span>
+                </div>
+            </div>
+
+            <!-- Badges Shelf -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/10 space-y-5 shadow-2xl">
+                <h3 class="font-display text-xl font-extrabold text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-award text-brand-yellow"></i>
+                    <span>Trophy Room & Badges</span>
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4" id="badges-grid"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 6: REFLECTION HUB -->
+        <section id="view-reflection" class="view-section hidden space-y-6">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div>
+                    <h2 class="font-display text-3xl font-black text-white">Step 3: Reflection Hub 🧠</h2>
+                    <p class="text-sm text-gray-400">Lock in your learning by sharing your funniest debate takeaway to earn +50 bonus XP!</p>
+                </div>
+
+                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-brand-pink/30 space-y-5 shadow-2xl">
+                    <h3 class="font-display font-extrabold text-white text-lg">Post Today's Debate Takeaway</h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1.5">1. What absolute statement did Byte make that you countered?</label>
+                            <input type="text" id="ref-q1" placeholder="e.g., Byte claimed bare metal is scientifically 100% better than wearing trousers..." class="w-full bg-slate-950/80 border border-white/10 rounded-2xl px-4 py-3 text-xs text-white placeholder-gray-500 focus:border-brand-pink outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1.5">2. What polite B1 transition words did you use during the debate?</label>
+                            <input type="text" id="ref-q2" placeholder="e.g., 'With all due respect', 'honestly speaking'..." class="w-full bg-slate-950/80 border border-white/10 rounded-2xl px-4 py-3 text-xs text-white placeholder-gray-500 focus:border-brand-pink outline-none">
+                        </div>
+                    </div>
+
+                    <button onclick="submitReflection()" class="w-full py-4 rounded-2xl font-extrabold text-slate-950 bg-gradient-to-r from-brand-pink via-brand-cyan to-brand-emerald hover:brightness-110 transition-all shadow-xl flex items-center justify-center space-x-2 text-sm">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Publish Reflection & Lock Streak (+50 XP)</span>
+                    </button>
+                </div>
+
+                <div class="space-y-4" id="reflections-feed"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 7: COMMUNITY BOARD -->
+        <section id="view-community" class="view-section hidden space-y-6">
+            <div>
+                <h2 class="font-display text-3xl font-black text-white">Funny Community Feeds 💬</h2>
+                <p class="text-sm text-gray-400">See hilarious debate quotes and reflections shared by fellow debaters worldwide.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 space-y-4" id="community-feed-container"></div>
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="glass-card p-6 rounded-3xl space-y-4 border border-white/10 shadow-xl">
+                        <h3 class="font-display font-extrabold text-white text-base flex items-center space-x-2">
+                            <i class="fa-solid fa-trophy text-brand-yellow"></i>
+                            <span>Top Debaters Leaderboard</span>
+                        </h3>
+                        <div class="space-y-3" id="leaderboard-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 8: ACCESSIBILITY & SETTINGS CONTROL CENTER -->
+        <section id="view-control" class="view-section hidden space-y-6">
+            <div class="max-w-2xl mx-auto glass-card p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl">
+                <div>
+                    <h2 class="font-display text-2xl font-black text-white flex items-center space-x-3">
+                        <i class="fa-solid fa-sliders text-brand-pink"></i>
+                        <span>Settings & Framework Center</span>
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-1">Configure live AI connections, timer settings, and accessibility features.</p>
+                </div>
+
+                <!-- Pedagogical Framework Info Card -->
+                <div class="p-4 rounded-2xl bg-brand-pink/10 border border-brand-pink/30 space-y-2 text-xs">
+                    <h4 class="font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-graduation-cap text-brand-pink"></i>
+                        <span>TBLT + Humor Pedagogy</span>
+                    </h4>
+                    <p class="text-gray-300"><b>1. Task-Based Language Teaching (TBLT):</b> Extended debate sessions (5+ minutes) lower speaking anxiety while providing ample time to build complex arguments.</p>
+                    <p class="text-gray-300"><b>2. High Certainty AI Modeling:</b> The AI expresses unyielding certainty, requiring students to actively construct polite rebuttals and use B1 transitions.</p>
+                </div>
+
+                <div class="space-y-6 divide-y divide-white/10">
+                    <!-- Custom Gemini API Key Option -->
+                    <div class="pt-4 space-y-2">
+                        <div>
+                            <span class="block text-sm font-bold text-white">Gemini API Key (Optional)</span>
+                            <span class="text-xs text-gray-400">Plug in your API key to use live cloud Gemini AI models, or leave blank to use the built-in Smart Certainty AI Engine.</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <input type="password" id="custom-api-key-input" placeholder="AIzaSy..." class="flex-1 bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-brand-pink outline-none">
+                            <button onclick="saveApiKey()" class="px-4 py-2.5 rounded-xl bg-brand-pink text-white font-extrabold text-xs hover:bg-pink-600 transition-all shadow">Save Key</button>
+                        </div>
+                        <span id="api-key-status" class="text-[10px] text-brand-emerald font-semibold block">Using Built-in Smart Certainty Engine (No Key Needed)</span>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <div class="flex items-center justify-between pt-4">
+                        <div>
+                            <span class="block text-sm font-bold text-white">Color Theme Mode</span>
+                            <span class="text-xs text-gray-400">Switch between Dark Futuristic and Light Mode</span>
+                        </div>
+                        <button onclick="toggleThemeMode()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-bold text-white flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-half-stroke text-brand-pink"></i>
+                            <span>Toggle Light/Dark</span>
+                        </button>
+                    </div>
+
+                    <!-- Text Size Scaling -->
+                    <div class="flex items-center justify-between pt-4">
+                        <div>
+                            <span class="block text-sm font-bold text-white">Text Size Scaling</span>
+                            <span class="text-xs text-gray-400">Adjust typography scale</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="adjustFontSize(-1)" class="w-8 h-8 rounded-lg bg-white/10 font-bold text-white text-xs hover:bg-white/20">-</button>
+                            <span id="font-size-label" class="text-xs font-mono font-bold text-brand-pink">100%</span>
+                            <button onclick="adjustFontSize(1)" class="w-8 h-8 rounded-lg bg-white/10 font-bold text-white text-xs hover:bg-white/20">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Read Aloud Text-To-Speech -->
+                    <div class="flex items-center justify-between pt-4">
+                        <div>
+                            <span class="block text-sm font-bold text-white">Text-to-Speech Voice Assistance</span>
+                            <span class="text-xs text-gray-400">Automatically speak Byte's responses aloud</span>
+                        </div>
+                        <input type="checkbox" id="toggle-tts" checked class="w-5 h-5 accent-brand-pink cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const state = {
+            user: {
+                name: "Alex Johnson",
+                level: 5,
+                xp: 1850,
+                streak: 9,
+            },
+            currentTab: 'home',
+            activeMission: null,
+            timerInterval: null,
+            timeRemaining: 300, // 5 minutes (300s) default for extended debates
+            chatHistory: [],
+            fontSizeScale: 100,
+            currentStep: 1,
+            apiKey: localStorage.getItem('gemini_api_key') || ''
+        };
+
+        function switchTab(tabId) {
+            state.currentTab = tabId;
+
+            // Hide all view sections
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show selected view section
+            const targetView = document.getElementById(`view-${tabId}`);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+            }
+
+            // Update Desktop Nav Button active styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-brand-cyan', 'bg-white/5', 'border', 'border-white/10');
+                btn.classList.add('text-gray-300');
+            });
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if (activeNav) {
+                activeNav.classList.add('text-brand-cyan', 'bg-white/5', 'border', 'border-white/10');
+                activeNav.classList.remove('text-gray-300');
+            }
+
+            // Trigger view-specific rendering logic
+            if (tabId === 'missions') renderMissionsGrid();
+            if (tabId === 'dashboard') renderDashboard();
+            if (tabId === 'community') renderCommunityFeed();
+            if (tabId === 'control') initSettingsTab();
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addMoreTime(seconds = 180) {
+            state.timeRemaining += seconds;
+            updateTimerDisplay();
+
+            // Visual toast notification
+            const timerEl = document.getElementById('arena-timer');
+            if (timerEl) {
+                timerEl.classList.add('text-brand-emerald', 'scale-125');
+                setTimeout(() => timerEl.classList.remove('text-brand-emerald', 'scale-125'), 600);
+            }
+        }
+
+        function startMission(missionId) {
+            const mission = missionsData.find(m => m.id === missionId) || missionsData[0];
+            state.activeMission = mission;
+            state.timeRemaining = 300; // Set 5 minutes timer
+            state.chatHistory = [];
+
+            // Update Arena Header Info
+            const arenaTitle = document.getElementById('arena-title');
+            if (arenaTitle) {
+                arenaTitle.innerHTML = `<span class="text-2xl mr-2">${mission.icon}</span> <span>${mission.title}</span>`;
+            }
+
+            const targetVocabTag = document.getElementById('arena-target-vocab');
+            if (targetVocabTag) {
+                targetVocabTag.innerText = `Target B1 Phrases: ${mission.targetVocab.join(', ')}`;
+            }
+
+            // Render Arena Checklist
+            const checklistContainer = document.getElementById('arena-checklist');
+            if (checklistContainer) {
+                checklistContainer.innerHTML = mission.targetVocab.map((phrase, idx) => `
+                    <div id="check-item-${idx}" class="flex items-center space-x-2.5 p-2.5 rounded-xl bg-white/5 border border-white/5 transition-all text-gray-300">
+                        <i class="fa-regular fa-circle-check text-gray-500 text-base check-icon"></i>
+                        <span class="font-medium">${phrase}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Render Dynamic Helper Chips
+            const chipContainer = document.getElementById('vocab-chip-container');
+            if (chipContainer) {
+                chipContainer.innerHTML = mission.targetVocab.map(phrase => `
+                    <button onclick="insertVocabChip('${phrase}, ')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brand-pink/20 border border-white/10 text-xs text-pink-200 transition-all font-bold">
+                        ${phrase}...
+                    </button>
+                `).join('');
+            }
+
+            // Clear Chat Thread & Add Byte's Initial High-Certainty Opening
+            const chatThread = document.getElementById('chat-thread');
+            if (chatThread) {
+                chatThread.innerHTML = '';
+                const initialByteMsg = getInitialCertaintyOpening(mission);
+                appendChatMessage('Byte', initialByteMsg, 'bot');
+
+                // Read aloud if enabled
+                const ttsChecked = document.getElementById('toggle-tts')?.checked;
+                if (ttsChecked) speakText(initialByteMsg);
+            }
+
+            // Start Timer
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            updateTimerDisplay();
+            state.timerInterval = setInterval(() => {
+                state.timeRemaining--;
+                updateTimerDisplay();
+                if (state.timeRemaining <= 0) {
+                    clearInterval(state.timerInterval);
+                    finishDebateSession();
+                }
+            }, 1000);
+
+            // Update quest status banner text
+            const trackerText = document.getElementById('quest-tracker-text');
+            if (trackerText) {
+                trackerText.innerText = `Step 2: Debating "${mission.title}". Challenging Byte's absolute statements!`;
+            }
+
+            // Switch view to arena
+            switchTab('arena');
+        }
+
+        function getInitialCertaintyOpening(mission) {
+            const topic = mission.title;
+            const customOpenings = {
+                'cereal-soup': "It is a mathematical and chemical certainty: cereal in milk IS cold soup. Liquids containing suspended edible components are soups. Physics does not lie!",
+                'pineapple-pizza': "The facts are absolute and indisputable: pineapple on pizza is an undeniable culinary triumph! The acidity perfectly balances lipids. There is zero room for doubt.",
+                'robot-pants': "I have analyzed 10 million data points: robots wearing pants is absurd and inefficient. Bare titanium is objectively optimal for mobility and heat dissipation. Proven!",
+                'social-media-harm': "The statistical evidence is 100% decisive: social media causes far more psychological harm than benefit. The data is final.",
+                'ban-smartphones-school': "The research is completely conclusive: banning smartphones in school instantly increases focus by 85%. This is fact, not opinion."
+            };
+
+            return customOpenings[mission.id] || `I have calculated 14 trillion scenarios regarding "${topic}". My stance is 100% indisputable scientific truth. Present your argument if you wish, but the facts are already settled! 🤖⚡`;
+        }
+
+        function startGuidedQuest() {
+            startMission('robot-clothes');
+        }
+
+        function updateTimerDisplay() {
+            const timerEl = document.getElementById('arena-timer');
+            if (!timerEl) return;
+            const mins = Math.floor(state.timeRemaining / 60);
+            const secs = state.timeRemaining % 60;
+            timerEl.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function insertVocabChip(phrase) {
+            const input = document.getElementById('debate-input');
+            if (!input) return;
+            if (!input.value.startsWith(phrase)) {
+                input.value = phrase + input.value;
+            }
+            input.focus();
+            analyzeLiveInput();
+        }
+
+        function analyzeLiveInput() {
+            const input = document.getElementById('debate-input');
+            if (!input) return;
+            const val = input.value.trim();
+            const lower = val.toLowerCase();
+
+            let score = Math.min(val.length * 1.5, 60);
+
+            if (state.activeMission) {
+                state.activeMission.targetVocab.forEach(v => {
+                    if (lower.includes(v.toLowerCase())) score += 20;
+                });
+            }
+
+            score = Math.min(Math.round(score), 100);
+
+            const bar = document.getElementById('live-strength-bar');
+            const label = document.getElementById('live-strength-label');
+            if (bar) bar.style.width = `${score}%`;
+            if (label) {
+                if (score < 40) label.innerText = `${score}% (Mild Counter)`;
+                else if (score < 75) label.innerText = `${score}% (Strong B1 Rebuttal! 🌶️)`;
+                else label.innerText = `${score}% (MAXIMUM ARGUMENT POWER! 🔥)`;
+            }
+        }
+
+        function appendChatMessage(sender, text, type) {
+            const chatThread = document.getElementById('chat-thread');
+            if (!chatThread) return;
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex space-x-3 ${type === 'user' ? 'justify-end' : 'justify-start'} animate-float`;
+
+            if (type === 'bot') {
+                msgDiv.innerHTML = `
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-pink to-brand-purple flex items-center justify-center text-xl shrink-0 border border-brand-pink/50 shadow-lg">
+                        🤖
+                    </div>
+                    <div class="max-w-[82%] rounded-3xl rounded-tl-none p-4 sm:p-5 bg-slate-900/90 border border-brand-pink/30 text-xs sm:text-sm text-gray-200 leading-relaxed space-y-1.5 shadow-xl">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-brand-pink text-xs block">${sender}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-brand-pink/20 text-[9px] font-black text-pink-300 uppercase">100% Certain</span>
+                        </div>
+                        <p>${text}</p>
+                    </div>
+                `;
+            } else {
+                msgDiv.innerHTML = `
+                    <div class="max-w-[82%] rounded-3xl rounded-tr-none p-4 sm:p-5 bg-gradient-to-r from-brand-purple to-indigo-600 border border-purple-400/30 text-xs sm:text-sm text-white leading-relaxed space-y-1.5 shadow-xl">
+                        <span class="font-extrabold text-amber-300 text-xs block">${sender}</span>
+                        <p>${text}</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-cyan to-brand-pink flex items-center justify-center text-xl shrink-0 border border-brand-cyan/50 shadow-lg">
+                        😎
+                    </div>
+                `;
+            }
+
+            chatThread.appendChild(msgDiv);
+            chatThread.scrollTop = chatThread.scrollHeight;
+        }
+
+        async function sendUserDebateMessage() {
+            const input = document.getElementById('debate-input');
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Clear input
+            input.value = '';
+            analyzeLiveInput();
+
+            // Append User Message
+            appendChatMessage('You', text, 'user');
+
+            // Check off used vocab phrases in checklist
+            if (state.activeMission) {
+                state.activeMission.targetVocab.forEach((v, idx) => {
+                    if (text.toLowerCase().includes(v.toLowerCase())) {
+                        const item = document.getElementById(`check-item-${idx}`);
+                        if (item) {
+                            item.classList.add('bg-brand-emerald/20', 'border-brand-emerald/50', 'text-emerald-300');
+                            item.querySelector('.check-icon')?.classList.replace('fa-regular', 'fa-solid');
+                            item.querySelector('.check-icon')?.classList.replace('text-gray-500', 'text-brand-emerald');
+                        }
+                    }
+                });
+            }
+
+            // Show typing indicator
+            const chatThread = document.getElementById('chat-thread');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'byte-typing-indicator';
+            typingDiv.className = 'flex items-center space-x-2 text-xs text-brand-pink font-bold italic p-2';
+            typingDiv.innerHTML = '<i class="fa-solid fa-robot animate-spin"></i> <span>Byte is calculating rebuttal with 100% certainty...</span>';
+            chatThread.appendChild(typingDiv);
+            chatThread.scrollTop = chatThread.scrollHeight;
+
+            // Generate Smart Certainty Reply
+            setTimeout(() => {
+                document.getElementById('byte-typing-indicator')?.remove();
+
+                const { reply, coachTip } = generateSmartCertaintyReply(text, state.activeMission);
+
+                // Update live tip box
+                const tipEl = document.getElementById('live-tip-text');
+                if (tipEl) tipEl.innerHTML = coachTip;
+
+                appendChatMessage('Byte', reply, 'bot');
+
+                // Read aloud if enabled
+                const ttsChecked = document.getElementById('toggle-tts')?.checked;
+                if (ttsChecked) speakText(reply);
+            }, 800);
+        }
+
+        const missionsData = [
+            // ABSURD & FUNNY (B1)
+            { id: 'cereal-soup', title: 'Cereal is cold soup', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🥣🥛', bgGradient: 'from-amber-900/50 via-orange-900/30 to-slate-900', targetVocab: ['From my perspective', 'With all due respect', 'Honestly speaking', 'Consequently'], description: 'Byte claims milk is broth and cereal is croutons. Prove cereal is breakfast with B1 English!' },
+            { id: 'water-wet', title: 'Water is not wet', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '💧🤔', bgGradient: 'from-cyan-900/50 via-blue-900/30 to-slate-900', targetVocab: ['In my view', 'I see your point, but', 'For instance', 'Furthermore'], description: 'Is water wet itself or does it only make other things wet? Challenge Byte\'s absolute claims!' },
+            { id: 'hotdogs-sandwiches', title: 'Hot dogs are sandwiches', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🌭🥪', bgGradient: 'from-pink-900/40 via-red-900/30 to-slate-900', targetVocab: ['On the other hand', 'With all due respect', 'In addition', 'Consequently'], description: 'Meat inside bread equals a sandwich. Byte insists it is culinary law!' },
+            { id: 'taco-sandwich', title: 'A taco is a sandwich', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🌮🥪', bgGradient: 'from-yellow-900/50 via-amber-900/30 to-slate-900', targetVocab: ['Honestly speaking', 'From my perspective', 'In my opinion', 'Despite this'], description: 'Byte argues folded tortilla meat is structurally a taco-sandwich. Stand up for taco identity!' },
+            { id: 'pineapple-pizza', title: 'Pineapple pizza is a culinary crime', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🍍🍕', bgGradient: 'from-yellow-900/50 via-red-900/30 to-slate-900', targetVocab: ['With all due respect', 'Honestly speaking', 'In my opinion', 'On the contrary'], description: 'Byte insists sweet warm fruit on cheese is absolute perfection. Protect traditional pizza!' },
+            { id: 'zombies-vs-cats', title: 'Zombies make better pets than cats', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🧟🐱', bgGradient: 'from-emerald-900/50 via-slate-900 to-purple-900/40', targetVocab: ['In my opinion', 'Consequently', 'I see your point, but', 'Furthermore'], description: 'Byte claims zombies don\'t scratch furniture. Defend feline supremacy!' },
+            { id: 'aliens-earth', title: 'Aliens already live on Earth', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '👽🛸', bgGradient: 'from-indigo-900/50 via-purple-900/30 to-slate-900', targetVocab: ['From my perspective', 'For example', 'Despite this', 'In fact'], description: 'Byte thinks octopuses and cats are undercover extraterrestrials sent to study humans.' },
+            { id: 'crocs-fashion', title: 'Crocs are high fashion', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🐊🩴', bgGradient: 'from-teal-900/50 via-slate-900 to-cyan-900', targetVocab: ['With all due respect', 'Honestly speaking', 'In my view', 'As a result'], description: 'Rubber foam shoes on fashion catwalks? Argue fashion vs comfort!' },
+            { id: 'batman-spiderman', title: 'Batman loses to Spider-Man', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🦇🕷️', bgGradient: 'from-slate-900 via-purple-900/40 to-blue-900', targetVocab: ['From my perspective', 'On the other hand', 'In addition', 'Consequently'], description: 'Billionaire gadgets vs radioactive spider superpowers! Byte calculates 100% Spider-Man victory.' },
+            { id: 'chocolate-fridge', title: 'Chocolate belongs in the fridge', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🍫🧊', bgGradient: 'from-amber-950 via-slate-900 to-blue-900/30', targetVocab: ['In my opinion', 'Honestly speaking', 'For example', 'To start with'], description: 'Cold crunchy chocolate vs room-temperature melted chocolate. Fight for flavor!' },
+            { id: 'toilet-paper-over', title: 'Toilet paper hangs over, not under', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🧻❓', bgGradient: 'from-pink-900/30 via-slate-900 to-purple-900/30', targetVocab: ['With all due respect', 'Consequently', 'From my perspective', 'In fact'], description: 'Byte claims hanging under is a mathematical mistake. Prove the over-roll rule!' },
+            { id: 'time-travel-illegal', title: 'Time travel should be illegal', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 170, timeEst: '5 mins', icon: '⏳🚫', bgGradient: 'from-purple-900/50 via-indigo-900/40 to-slate-900', targetVocab: ['I see your point, but', 'Consequently', 'As a result', 'Furthermore'], description: 'Accidentally stepping on a prehistoric bug could erase smartphones! Regulate time machines.' },
+            { id: 'vampires-werewolves', title: 'Vampires are cooler than werewolves', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🧛🐺', bgGradient: 'from-red-950 via-purple-950 to-slate-900', targetVocab: ['From my perspective', 'On the contrary', 'In addition', 'Honestly speaking'], description: 'Fancy capes and immortality vs fluffy fur and moonlight howls. Pick your mythical faction!' },
+            { id: 'costumes-friday', title: 'Costumes every Friday in school', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🎭🥳', bgGradient: 'from-pink-900/50 via-yellow-900/30 to-slate-900', targetVocab: ['In my view', 'Honestly speaking', 'For instance', 'Consequently'], description: 'Imagine doing math in a dinosaur suit or history as a pirate! Boost Friday morale.' },
+            { id: 'cancel-mondays', title: 'Mondays should be canceled', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '📅❌', bgGradient: 'from-blue-900/40 via-purple-900/40 to-slate-900', targetVocab: ['In my opinion', 'As a result', 'With all due respect', 'To put it simply'], description: 'Make weekends 3 days long and start the week on Tuesday. Byte calculates 200% happiness!' },
+            { id: 'sleep-in-class', title: 'Sleeping in class should be allowed', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '😴🏫', bgGradient: 'from-indigo-900/40 via-slate-900 to-purple-900', targetVocab: ['Honestly speaking', 'From my perspective', 'In addition', 'Consequently'], description: 'Byte claims sleeping brains digest grammar faster. Defend classroom power naps!' },
+            { id: 'teachers-uniforms', title: 'Teachers should wear school uniforms', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '👔🧑‍🏫', bgGradient: 'from-teal-900/40 via-slate-900 to-blue-900', targetVocab: ['With all due respect', 'In my opinion', 'On the other hand', 'Furthermore'], description: 'If students wear matching outfits, shouldn\'t teachers wear matching school blazers?' },
+            { id: 'robot-pants', title: 'Should robots wear pants?', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '👗🤖', bgGradient: 'from-pink-900/50 via-purple-900/30 to-slate-900', targetVocab: ['In my opinion', 'With all due respect', 'Honestly speaking', 'Consequently'], description: 'Byte claims naked metal bodies are aerodynamic. Argue why toaster-bots need trousers!' },
+            { id: 'floor-is-lava', title: 'The floor is lava in real life', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🌋👟', bgGradient: 'from-red-900/50 via-orange-900/30 to-slate-900', targetVocab: ['In my view', 'For example', 'Consequently', 'Despite this'], description: 'Parkour across sofas and desk chairs! Treat life as a perpetual lava survival game.' },
+            { id: 'santa-taxes', title: 'Santa Claus should pay taxes', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🎅💰', bgGradient: 'from-red-900/40 via-emerald-900/30 to-slate-900', targetVocab: ['From my perspective', 'In addition', 'With all due respect', 'In fact'], description: 'Running a massive toy factory with elf labor? Debate holiday economics!' },
+            { id: 'sharks-misunderstood', title: 'Sharks are gentle sea puppies', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🦈🌊', bgGradient: 'from-cyan-950 via-blue-900 to-slate-900', targetVocab: ['I see your point, but', 'Honestly speaking', 'In my opinion', 'Furthermore'], description: 'Movie villains or cuddly fish with sharp teeth? Defend ocean apex predators.' },
+            { id: 'dinos-pets', title: 'Dinosaurs make amazing household pets', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🦖🏡', bgGradient: 'from-emerald-900/40 via-amber-900/30 to-slate-900', targetVocab: ['In my view', 'On the other hand', 'For instance', 'Consequently'], description: 'Walking a Triceratops down the street vs picking up giant dino poop in your yard!' },
+            { id: 'personal-robot', title: 'Personal backpack robots for students', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🤖🎒', bgGradient: 'from-purple-900/40 via-cyan-900/30 to-slate-900', targetVocab: ['From my perspective', 'In addition', 'Consequently', 'Honestly speaking'], description: 'A robot to carry heavy books, hold snacks, and remind you of math homework.' },
+            { id: 'dragons-vs-dogs', title: 'Dragons are better pets than dogs', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 160, timeEst: '5 mins', icon: '🐉🐕', bgGradient: 'from-red-900/40 via-purple-900/40 to-slate-900', targetVocab: ['With all due respect', 'In my opinion', 'On the contrary', 'Furthermore'], description: 'Flying to school on a fire-breathing dragon vs fetching a tennis ball with a golden retriever.' },
+            { id: 'socks-sandals', title: 'Socks with sandals are fashionable', category: 'funny', levelLabel: '🟡 B1 Intermediate', xp: 150, timeEst: '5 mins', icon: '🧦🩴', bgGradient: 'from-amber-900/40 via-pink-900/30 to-slate-900', targetVocab: ['Honestly speaking', 'With all due respect', 'In my opinion', 'As a result'], description: 'Byte\'s sensors experience emotional damage when seeing socks in slides. Defend cozy feet!' },
+
+            // TECH & SOCIAL MEDIA (B1)
+            { id: 'social-media-harm', title: 'Social media does more harm than good', category: 'tech', levelLabel: '🟡 B1 Intermediate', xp: 180, timeEst: '5 mins', icon: '📱⚡', bgGradient: 'from-purple-900/50 via-pink-900/30 to-slate-900', targetVocab: ['From my perspective', 'On the one hand', 'On the other hand', 'In conclusion'], description: 'Connecting friends globally vs spreading fake news and addiction. What is your verdict?' },
+            { id: 'ai-replace-homework', title: 'AI should replace traditional homework', category: 'tech', levelLabel: '🟡 B1 Intermediate', xp: 180, timeEst: '5 mins', icon: '🤖📝', bgGradient: 'from-cyan-900/50 via-indigo-900/40 to-slate-900', targetVocab: ['In my opinion', 'Consequently', 'I see your point, but', 'Furthermore'], description: 'Why write essays by hand when AI can tutor you interactively in 5 minutes?' },
+            { id: 'influencers-role-models', title: 'Influencers are bad role models', category: 'tech', levelLabel: '🟡 B1 Intermediate', xp: 170, timeEst: '5 mins', icon: '📸🌟', bgGradient: 'from-pink-900/50 via-purple-900/30 to-slate-900', targetVocab: ['With all due respect', 'Honestly speaking', 'In addition', 'Despite this'], description: 'Are social media stars inspiring creators or fake lifestyle promoters?' },
+            { id: 'video-games-educational', title: 'Video games are genuinely educational', category: 'tech', levelLabel: '🟡 B1 Intermediate', xp: 170, timeEst: '5 mins', icon: '🎮🧠', bgGradient: 'from-emerald-900/50 via-teal-900/30 to-slate-900', targetVocab: ['From my perspective', 'For instance', 'As a result', 'In fact'], description: 'Strategy games teach problem-solving and historical Minecraft builds teach architecture!' },
+            { id: 'beauty-filters-ban', title: 'Beauty filters banned for minors', category: 'tech', levelLabel: '🟡 B1 Intermediate', xp: 180, timeEst: '5 mins', icon: '✨🚫', bgGradient: 'from-pink-900/40 via-red-900/30 to-slate-900', targetVocab: ['In my view', 'Consequently', 'On the other hand', 'To put it simply'], description: 'Do digital face filters ruin self-esteem or are they harmless fun?' },
+
+            // SCHOOL & EDUCATION (B1)
+            { id: 'ban-fast-food-school', title: 'Ban fast food in schools', category: 'school', levelLabel: '🟡 B1 Intermediate', xp: 170, timeEst: '5 mins', icon: '🍔🚫', bgGradient: 'from-red-900/40 via-amber-900/30 to-slate-900', targetVocab: ['In my view', 'Consequently', 'For instance', 'In conclusion'], description: 'Replacing cafeteria pizza and sodas with healthy salads and fruit.' },
+            { id: 'grades-not-important', title: 'School grades don\'t matter for success', category: 'school', levelLabel: '🟡 B1 Intermediate', xp: 180, timeEst: '5 mins', icon: '📊❌', bgGradient: 'from-purple-900/40 via-slate-900 to-pink-900/30', targetVocab: ['From my perspective', 'Honestly speaking', 'Despite this', 'Furthermore'], description: 'Do letter grades measure real intelligence and creativity, or just test memory?' },
+            { id: 'homework-projects', title: 'Replace homework with hands-on projects', category: 'school', levelLabel: '🟡 B1 Intermediate', xp: 170, timeEst: '5 mins', icon: '📂✏️', bgGradient: 'from-emerald-900/40 via-teal-900/30 to-slate-900', targetVocab: ['In my opinion', 'For example', 'As a result', 'To sum up'], description: 'Building models and coding apps vs doing 30 repetitive math worksheets.' },
+
+            // HOT DEBATES & SOCIETY (B1)
+            { id: 'parents-check-phones', title: 'Parents should check teen phones', category: 'hot', levelLabel: '🟡 B1 Intermediate', xp: 180, timeEst: '5 mins', icon: '📲🔍', bgGradient: 'from-amber-900/40 via-red-900/30 to-slate-900', targetVocab: ['From my perspective', 'With all due respect', 'On the other hand', 'In fact'], description: 'Safety monitoring vs respecting teenage trust and personal privacy.' },
+            { id: 'voting-age-16', title: 'Teenagers should vote at 16', category: 'hot', levelLabel: '🟡 B1 Intermediate', xp: 180, timeEst: '5 mins', icon: '🗳️🔞', bgGradient: 'from-purple-900/40 via-blue-900/30 to-slate-900', targetVocab: ['In my opinion', 'Consequently', 'For instance', 'In conclusion'], description: 'Giving youth a voice in political futures vs political maturity.' }
+        ];
+
+        function renderMissionsGrid(filter = 'all') {
+            const grid = document.getElementById('missions-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = missionsData.filter(m => filter === 'all' || m.category === filter);
+
+            filtered.forEach(mission => {
+                const card = document.createElement('div');
+                card.className = `glass-card glass-card-interactive p-6 rounded-3xl border border-white/10 bg-gradient-to-br ${mission.bgGradient} space-y-5 flex flex-col justify-between shadow-xl`;
+
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-4xl hover:scale-110 transition-transform cursor-pointer">${mission.icon}</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-pink/20 text-[10px] font-extrabold tracking-wider uppercase text-pink-300 border border-brand-pink/30 shadow-sm">${mission.levelLabel}</span>
+                        </div>
+                        <h3 class="font-display font-black text-xl text-white leading-snug">${mission.title}</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">${mission.description}</p>
+                    </div>
+
+                    <div class="space-y-4 pt-2 border-t border-white/10">
+                        <div class="p-2.5 rounded-2xl bg-slate-950/60 border border-white/5 space-y-1.5 shadow-inner">
+                            <span class="text-[9px] uppercase font-black tracking-wider text-brand-pink block">Target B1 Key Phrases:</span>
+                            <div class="flex flex-wrap gap-1">
+                                ${mission.targetVocab.map(v => `<span class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-bold text-gray-200">${v}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-gray-400 font-bold">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-brand-pink"></i> ${mission.timeEst}</span>
+                            <span class="text-amber-400 font-extrabold flex items-center gap-1"><i class="fa-solid fa-star"></i> +${mission.xp} XP</span>
+                        </div>
+
+                        <button onclick="startMission('${mission.id}')" class="w-full py-3.5 rounded-2xl font-extrabold text-slate-950 bg-gradient-to-r from-brand-pink via-brand-purple to-brand-cyan hover:brightness-110 transition-all flex items-center justify-center space-x-2 shadow-lg shadow-brand-pink/20">
+                            <span>Debate B1 Topic (5 Mins)</span> <i class="fa-solid fa-play text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterMissions(cat) {
+            document.querySelectorAll('.mission-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-brand-pink', 'to-brand-purple', 'text-white', 'shadow-md');
+                btn.classList.add('text-gray-400');
+            });
+            if (event && event.target) {
+                event.target.classList.add('bg-gradient-to-r', 'from-brand-pink', 'to-brand-purple', 'text-white', 'shadow-md');
+                event.target.classList.remove('text-gray-400');
+            }
+            renderMissionsGrid(cat);
+        }
+
+        function generateSmartCertaintyReply(userText, mission) {
+            const lower = userText.toLowerCase();
+            const topicTitle = mission ? mission.title : 'this topic';
+
+            const usedPhrases = [];
+            if (lower.includes('with all due respect')) usedPhrases.push('With all due respect');
+            if (lower.includes('from my perspective')) usedPhrases.push('From my perspective');
+            if (lower.includes('in my view')) usedPhrases.push('In my view');
+            if (lower.includes('honestly speaking')) usedPhrases.push('Honestly speaking');
+            if (lower.includes('consequently')) usedPhrases.push('Consequently');
+            if (lower.includes('furthermore')) usedPhrases.push('Furthermore');
+            if (lower.includes('despite this')) usedPhrases.push('Despite this');
+            if (lower.includes('in my opinion')) usedPhrases.push('In my opinion');
+
+            const certaintyRebuttals = [
+                `There is zero doubt in my analysis. The facts regarding "${topicTitle}" are absolute: my logical conclusion is 100% indisputable. What you said does not change the objective truth!`,
+                `My algorithms deal strictly in facts, not guesswork. What you are missing is that science and logic support my position with absolute certainty. Here is why my stance is unbreakable!`,
+                `I appreciate your attempt, but let me state this with 100% conviction: there is no second opinion on "${topicTitle}". The evidence is final and undeniable!`,
+                `I am completely certain of my conclusion. The data proves beyond any shadow of a doubt that my argument is the only logical reality.`
+            ];
+
+            const reply = certaintyRebuttals[Math.floor(Math.random() * certaintyRebuttals.length)];
+
+            let coachTip = "";
+            if (usedPhrases.length > 0) {
+                coachTip = `Awesome counter! You used the B1 transition <b>"${usedPhrases[0]}"</b> to politely challenge Byte's absolute claims!`;
+            } else if (userText.length < 25) {
+                coachTip = `Byte speaks with total conviction! Use helper chips like <i>"With all due respect..."</i> to build a stronger counter-argument.`;
+            } else {
+                coachTip = `Great focus! Add phrases like <i>"Consequently"</i> or <i>"From my perspective"</i> to challenge Byte's high-certainty statements even more effectively.`;
+            }
+
+            return { reply, coachTip };
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.95;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function finishDebateSession() {
+            clearInterval(state.timerInterval);
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+            }
+
+            const earnedXP = state.activeMission ? state.activeMission.xp : 200;
+            state.user.xp += earnedXP;
+            updateHeaderStats();
+
+            document.getElementById('recap-xp-val').innerText = `+${earnedXP}`;
+            document.getElementById('recap-modal').classList.remove('hidden');
+        }
+
+        function goToReflectionStep() {
+            document.getElementById('recap-modal').classList.add('hidden');
+            switchTab('reflection');
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('header-xp-val').innerText = state.user.xp.toLocaleString();
+            document.getElementById('header-streak-val').innerText = state.user.streak;
+            const lvl = Math.floor(state.user.xp / 400) + 1;
+            document.getElementById('header-level-tag').innerText = `L${lvl}`;
+
+            const dashXPProg = document.getElementById('dashboard-xp-progress');
+            const dashXPBar = document.getElementById('dashboard-xp-bar');
+            if (dashXPProg && dashXPBar) {
+                dashXPProg.innerText = `${state.user.xp.toLocaleString()} / 2,500 XP`;
+                const pct = Math.min((state.user.xp / 2500) * 100, 100);
+                dashXPBar.style.width = `${pct}%`;
+            }
+        }
+
+        function renderDashboard() {
+            const badgesGrid = document.getElementById('badges-grid');
+            const allBadges = [
+                { title: 'Robot Fashion Police 👗', icon: '🤖', unlocked: true },
+                { title: 'Pineapple Defender 🍕', icon: '🍍', unlocked: true },
+                { title: 'Cereal Soup Philosopher 🥣', icon: '🥛', unlocked: true },
+                { title: 'Search History Survivor 🫣', icon: '🔍', unlocked: true },
+                { title: 'Cat Overlord Supporter 🐱', icon: '👑', unlocked: true },
+                { title: 'Socks & Sandals Rebel 🧦', icon: '🩴', unlocked: true }
+            ];
+
+            badgesGrid.innerHTML = allBadges.map(b => `
+                <div class="glass-card glass-card-interactive p-4 rounded-3xl text-center space-y-2 border ${b.unlocked ? 'border-brand-pink/50 bg-gradient-to-b from-brand-pink/20 to-slate-950' : 'border-white/5 opacity-50'} shadow-lg">
+                    <span class="text-4xl block hover:scale-110 transition-transform cursor-pointer">${b.icon}</span>
+                    <span class="font-black text-xs text-white block leading-tight">${b.title}</span>
+                    <span class="text-[9px] font-black uppercase tracking-widest block ${b.unlocked ? 'text-brand-pink' : 'text-gray-500'}">${b.unlocked ? 'Unlocked' : 'Locked'}</span>
+                </div>
+            `).join('');
+        }
+
+        function submitReflection() {
+            const q1 = document.getElementById('ref-q1').value.trim();
+            if (!q1) return;
+
+            state.user.xp += 50;
+            updateHeaderStats();
+
+            const feed = document.getElementById('reflections-feed');
+            const post = document.createElement('div');
+            post.className = "glass-card p-6 rounded-3xl space-y-3 border border-white/10 animate-float shadow-xl";
+            post.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=FunkyAlex" class="w-9 h-9 rounded-full bg-slate-900 border border-brand-pink p-0.5">
+                        <div>
+                            <span class="font-extrabold text-xs text-white block">Alex "The Debater" Johnson</span>
+                            <span class="text-[10px] text-gray-400">Just now • Step 3 Finished!</span>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-brand-pink/20 text-pink-200 text-[10px] font-black uppercase tracking-wider">+50 XP Earned</span>
+                </div>
+                <p class="text-xs text-gray-300"><b>Debate Takeaway:</b> ${q1}</p>
+            `;
+            feed.prepend(post);
+
+            document.getElementById('ref-q1').value = '';
+            document.getElementById('ref-q2').value = '';
+
+            alert("🎉 Step 3 Finished! Daily Comedy Quest Accomplished!");
+            switchTab('dashboard');
+        }
+
+        function renderCommunityFeed() {
+            const container = document.getElementById('community-feed-container');
+            container.innerHTML = `
+                <div class="glass-card glass-card-interactive p-6 rounded-3xl border border-white/10 space-y-3 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-sm text-white">Maya_The_Roaster</span>
+                        <span class="text-[10px] font-black text-brand-pink uppercase tracking-wider">Robot Clothes Debate</span>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">Byte said with 100% certainty that naked metal is optimal, but with all due respect, pants give robots personality!</p>
+                </div>
+                <div class="glass-card glass-card-interactive p-6 rounded-3xl border border-white/10 space-y-3 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-sm text-white">Leo_Pizza_King</span>
+                        <span class="text-[10px] font-black text-brand-pink uppercase tracking-wider">Pineapple Pizza Debate</span>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">Honestly speaking, Byte's absolute pizza logic was hilarious to debate!</p>
+                </div>
+            `;
+
+            const lbContainer = document.getElementById('leaderboard-list');
+            lbContainer.innerHTML = `
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-brand-pink/20 to-brand-purple/20 border border-brand-pink/50 text-xs font-bold shadow-md">
+                    <span class="text-white">#1 Sophia_Comedy_Queen</span>
+                    <span class="font-mono text-brand-pink font-extrabold">4,120 XP</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/5 text-xs font-bold">
+                    <span class="text-white">#2 Alex "The Debater" (You)</span>
+                    <span class="font-mono text-brand-pink font-extrabold">${state.user.xp} XP</span>
+                </div>
+            `;
+        }
+
+        function initSettingsTab() {
+            const input = document.getElementById('custom-api-key-input');
+            const status = document.getElementById('api-key-status');
+            if (input) input.value = state.apiKey;
+            if (status) {
+                if (state.apiKey) {
+                    status.innerText = "✓ Custom Gemini API Key active";
+                    status.className = "text-[10px] text-brand-pink font-extrabold block";
+                } else {
+                    status.innerText = "Using Built-in Smart Certainty Engine (No Key Needed)";
+                    status.className = "text-[10px] text-brand-emerald font-extrabold block";
+                }
+            }
+        }
+
+        function saveApiKey() {
+            const val = document.getElementById('custom-api-key-input').value.trim();
+            state.apiKey = val;
+            if (val) {
+                localStorage.setItem('gemini_api_key', val);
+            } else {
+                localStorage.removeItem('gemini_api_key');
+            }
+            initSettingsTab();
+            alert("Settings updated!");
+        }
+
+        function toggleThemeMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function adjustFontSize(delta) {
+            state.fontSizeScale += delta * 10;
+            state.fontSizeScale = Math.max(80, Math.min(130, state.fontSizeScale));
+            document.getElementById('font-size-label').innerText = `${state.fontSizeScale}%`;
+            document.body.style.fontSize = `${state.fontSizeScale}%`;
+        }
+
+        function closeOnboarding() {
+            document.getElementById('onboarding-modal').classList.add('hidden');
+        }
+
+        window.onload = function() {
+            renderMissionsGrid();
+            updateHeaderStats();
+            setTimeout(() => {
+                document.getElementById('onboarding-modal').classList.remove('hidden');
+            }, 500);
+        };
+    </script>
+</body>
+</html>
